@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+  <script src="/static/js/reminder.js"></script>
+  <script src="/static/js/voice.js"></script>
+</head>
+<body>
+
+<h1>Welcome to SmartDay AI</h1>
+
+<div class="card">
+  <form method="post">
+    <textarea name="tasks" placeholder="Enter tasks (one per line)"></textarea>
+    <button>Generate Smart Schedule</button>
+  </form>
+</div>
+
+<h3>Tasks</h3>
+<ul>
+{% for t in tasks %}
+<li>
+  {{t[2]}} ⏰ {{t[3]}}
+  {% if not t[4] %}
+    <a href="/complete/{{t[0]}}">✅ Done</a>
+    <a href="/snooze/{{t[0]}}">⏰ Snooze</a>
+  {% endif %}
+</li>
+{% endfor %}
+</ul>
+
+<h3>📊 Productivity</h3>
+<p>{{stats.rate}}% completed</p>
+
+</body>
+</html>

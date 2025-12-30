@@ -1,0 +1,4 @@
+flask
+flask-login
+scikit-learn
+sqlite3

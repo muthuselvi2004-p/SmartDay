@@ -1,0 +1,7 @@
+{
+  "name": "SmartDay AI",
+  "short_name": "SmartDay",
+  "start_url": "/dashboard",
+  "display": "standalone",
+  "theme_color": "#2575fc"
+}
